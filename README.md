@@ -56,6 +56,8 @@ Released under the MIT license です。<br>
 <h4><<アップデート>></h4>
 2026/05/29 プログラム中のファイルパスが間違っていたので、修正しました。<br>
 2026/11/28　blynkサービスに対応しました。<br>
+2026/12/12  サンプルプログラムとしてフライトシミュレータもどきを作ってみました。<br>
+https://youtu.be/YcM-HGscXPw<br>
 
 <h4><<サポート窓口>></h4>
   メールアドレスが　tkj-works@mbr.nifty.com に変更になっています。<br>
