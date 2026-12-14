@@ -9,7 +9,7 @@ MPU6050の傾きで操縦する、Pygame製の緑色ベクター線画フライ�
 - MPU6050 SDA: GPIO 2 (物理ピン3)
 - MPU6050 SCL: GPIO 3 (物理ピン5)
 - MPU6050 AD0: GND (I2C address 0x68)
-- スイッチ: BCM GPIO 6 (物理ピン31) と GND の間
+- スイッチ: BCM GPIO 6 (物理ピン31) と 3.3V の間 (押下でHIGH)
 
 電源・ロジック電圧はモジュールの仕様を確認してください。I2CはRaspberry Pi OSの設定画面または `raspi-config` で有効にします。I2Cアドレスは `i2cdetect -y 1` で実機確認してください。
 
@@ -29,10 +29,10 @@ python3 main.py
 ## 操作
 
 - スペースキー: 飛行開始 / 一時停止
-- Shift + ↑ / ↓: 地図上速度を1回の押下ごとに2m/s増減（下限0m/s。キーリピートは無効）
+- ↑ / ↓: 地図上速度を1回の押下ごとに2m/s増減（下限0m/s。キーリピートは無効）
 - 建物衝突、高度0、マップ外で画面反転3回とCRASH表示を行って停止。スペースキーで中央から再スタート
 - 飛行開始時: その時の姿勢をゼロ点として設定してから開始
-- GPIO 6 スイッチを2秒以上長押し: 初期状態にリセット
+- 飛行中にGPIO 6スイッチを押す: ミサイルを発射
 - ESC / ウィンドウを閉じる: 終了
 
 起動直後と飛行開始時のゼロ点設定中は、センサーを水平な基準姿勢で静止させてください。加速度で静止時の傾きを補正し、ジャイロで素早い動きを追跡します。
@@ -43,7 +43,7 @@ python3 main.py
 
 ## 調整
 
-`config.py` で画面サイズ、最大傾斜、旋回倍率 (`turn_sensitivity`、初期値2.0)、上下感度 (`vertical_sensitivity`、初期値6.0)、地図上速度 (`map_speed_factor`、初期値24/90で実効24m/s。Shift+↑/↓で2m/s刻みに調整)、マップサイズ (`map_size`、初期値5000m)、入力平滑化、GPIO番号、センサーの軸符号を変更できます。MPU6050の取り付け向きは個体差があるため、最初にセンサー値と操縦方向を確認し、必要に応じて軸や符号を調整してください。
+`config.py` で画面サイズ、最大傾斜、旋回倍率 (`turn_sensitivity`、初期値2.0)、上下感度 (`vertical_sensitivity`、初期値6.0)、地図上速度 (`map_speed_factor`、初期値24/90で実効24m/s。↑/↓で2m/s刻みに調整)、マップサイズ (`map_size`、初期値5000m)、入力平滑化、GPIO番号、センサーの軸符号を変更できます。MPU6050の取り付け向きは個体差があるため、最初にセンサー値と操縦方向を確認し、必要に応じて軸や符号を調整してください。
 ## License
 
 The original simulator program files are offered under the MIT License; see `LICENSE`. Third-party software and media are not relicensed by that file. Review `THIRD_PARTY_NOTICES.md` before redistribution, especially if you bundle runtime dependencies.
