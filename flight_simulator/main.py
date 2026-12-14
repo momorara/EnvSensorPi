@@ -22,7 +22,7 @@ def main():
     try:
         print("Connecting to MPU6050...")
         sensor = MPU6050(CONFIG.i2c_bus, CONFIG.mpu6050_address)
-        # Verify I2C using gyro data only; accelerometer data is not used.
+        # Verify the gyro I2C path; Attitude uses accel + gyro for control.
         sensor.read_gyro()
         switch = GPIOSwitch(CONFIG.switch_gpio)
         attitude = Attitude(sensor, CONFIG)
@@ -62,7 +62,7 @@ def main():
                         filtered_roll = filtered_pitch = 0.0
                         flight.state.running = True
                     elif not flight.state.running:
-                        # Re-zero gyro integration before each flight.
+                        # Recalibrate gyro bias and neutral accelerometer tilt before each flight.
                         attitude.calibrate()
                         filtered_roll = filtered_pitch = 0.0
                         flight.state.running = True
